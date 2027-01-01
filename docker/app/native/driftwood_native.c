@@ -4,11 +4,15 @@
  * artifact (disassemble with ghidra/radare2/objdump; it is never
  * executed on a device in this challenge). */
 
-static const unsigned char enc_license[] = {
+/* volatile so the compiler can't see these as compile-time constants and
+ * fold the whole decode loop below into the plaintext string -- the point
+ * of this challenge is a real runtime XOR loop a player decodes by hand
+ * from the disassembly, not an inlined literal. */
+static volatile const unsigned char enc_license[] = {
     0x1e,0x0d,0x0a,0x77,0x16,0x13,0x19,0x1f,0x14,0x09,0x1f,0x77,0x62,0x3c,0x68,0x3f
 };
 static const int enc_license_len = 16;
-static const unsigned char XOR_KEY = 0x5a;
+static volatile const unsigned char XOR_KEY = 0x5a;
 
 int check_license(const char *key) {
     char buf[32];
